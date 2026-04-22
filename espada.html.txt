@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espada Esports | Built for Pros</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-neon: #00ffcc;
+            --bg-dark: #05070a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            /* Subtle radial gradient to mimic the screenshot lighting */
+            background: radial-gradient(circle at 50% 50%, #10141d 0%, #05070a 100%);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary-neon);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-neon);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-tagline {
+            color: var(--primary-neon);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .hero-title span {
+            color: var(--text-main);
+            display: block;
+        }
+
+        .hero-description {
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        /* --- Buttons --- */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            font-size: 0.8rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-neon);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* --- Production Stack Card (Glassmorphism) --- */
+        .stack-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 450px;
+            backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        .card-label {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--primary-neon);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .grid-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-box span {
+            display: block;
+            font-size: 0.6rem;
+            color: var(--text-dim);
+            margin-bottom: 5px;
+        }
+
+        .stat-box p {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 75%;
+            height: 100%;
+            background: var(--primary-neon);
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ESPADA</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Ranking</a>
+            <a href="#">Services</a>
+            <a href="#">Team</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="nav-links">
+            <a href="#" style="color: var(--primary-neon);">LET'S TALK</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <span class="hero-tagline">South Asia's Premier Esports Studio</span>
+            <h1 class="hero-title">
+                Built for <span>Pros.</span>
+                Powered by <span>Fans.</span>
+            </h1>
+            <p class="hero-description">
+                Espada delivers tournament operations, broadcast production, and creator-led ecosystems that scale across India and beyond.
+            </p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="alert('Exploring IPs...')">EXPLORE IPs</button>
+                <button class="btn btn-secondary">PARTNER WITH US</button>
+            </div>
+        </div>
+
+        <div class="stack-card fade-in">
+            <span class="card-label">PRO CIRCUIT</span>
+            <h2 class="card-title">Production Stack</h2>
+            <p style="color: var(--text-dim); font-size: 0.85rem;">Studio-grade pipelines for qualifiers, finals, and global streams.</p>
+            
+            <div class="grid-stats">
+                <div class="stat-box">
+                    <span>LAN</span>
+                    <p>Tier 1</p>
+                </div>
+                <div class="stat-box">
+                    <span>STREAM</span>
+                    <p>4K Ready</p>
+                </div>
+                <div class="stat-box">
+                    <span>AUDIENCE</span>
+                    <p>Global</p>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-dim);">
+                <span>SHOW PIPELINE</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="dynamicBar"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Simple Interaction: Animate the progress bar on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const bar = document.getElementById('dynamicBar');
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.transition = 'width 2s ease-in-out';
+                bar.style.width = '85%';
+            }, 500);
+        });
+
+        // Add subtle hover effect to logo
+        const logo = document.querySelector('.logo');
+        logo.addEventListener('mouseover', () => {
+            logo.style.textShadow = '0 0 15px #00ffcc';
+        });
+        logo.addEventListener('mouseout', () => {
+            logo.style.textShadow = 'none';
+        });
+    </script>
+</body>
+</html>
